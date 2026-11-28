@@ -1,0 +1,40 @@
+{"id": "Q01", "lang": "en", "q": "What is the annual tuition fee at GVIMS for 2026-27?", "answerable": true, "relevant": ["FEE-GVIMS-2026-27"], "expect": ["12,40,000"]}
+{"id": "Q02", "lang": "en", "q": "Hostel fee at Sundarban Medical College this year?", "answerable": true, "relevant": ["FEE-SMC-2026-27"], "expect": ["1,32,000"]}
+{"id": "Q03", "lang": "en", "q": "What was the tuition fee at Aravalli Hills Medical College in 2025-26?", "answerable": true, "relevant": ["FEE-AHMC-2025-26"], "expect": ["14,20,000"]}
+{"id": "Q04", "lang": "en", "q": "How much is the security deposit at KCMC Bhubaneswar?", "answerable": true, "relevant": ["FEE-KCMC-2026-27"], "expect": ["75,000"]}
+{"id": "Q05", "lang": "en", "q": "What is the hostel fee at DPIMS Pune for 2026-27?", "answerable": true, "relevant": ["FEE-DPIMS-2026-27-v2"], "expect": ["2,05,000"]}
+{"id": "Q06", "lang": "en", "q": "Tuition fee at Rewa Narmada Medical College?", "answerable": true, "relevant": ["FEE-RNMC-2026-27"], "expect": ["8,20,000"]}
+{"id": "Q07", "lang": "en", "q": "What is the bond amount for a private medical college in Haryana?", "answerable": true, "relevant": ["BOND-HR-2026-27"], "expect": ["10,00,000"]}
+{"id": "Q08", "lang": "en", "q": "Bihar service bond amount for state quota MBBS?", "answerable": true, "relevant": ["BOND-BR-2026-27"], "expect": ["5,00,000"]}
+{"id": "Q09", "lang": "en", "q": "How many years of service does the West Bengal bond require?", "answerable": true, "relevant": ["BOND-WB-2026-27"], "expect": ["2"]}
+{"id": "Q10", "lang": "en", "q": "How many management quota seats are there at GVIMS?", "answerable": true, "relevant": ["SEAT-GVIMS-2026-27"], "expect": ["50"]}
+{"id": "Q11", "lang": "en", "q": "What is the total MBBS intake at KCMC?", "answerable": true, "relevant": ["SEAT-KCMC-2026-27"], "expect": ["100"]}
+{"id": "Q12", "lang": "en", "q": "When does MCC round 1 registration open?", "answerable": true, "relevant": ["MCC-SCHED-2026"], "expect": ["14"]}
+{"id": "Q13", "lang": "en", "q": "Which documents should I carry when reporting to the college?", "answerable": true, "relevant": ["CIRC-DOCS-2026"], "expect": []}
+{"id": "Q14", "lang": "en", "q": "What was the caution money at SMC last year?", "answerable": true, "relevant": ["FEE-SMC-2025-26"], "expect": ["1,00,000"]}
+{"id": "Q15", "lang": "en", "q": "What is the Odisha bond amount?", "answerable": true, "relevant": ["BOND-OD-2026-27"], "expect": ["7,50,000"]}
+{"id": "Q16", "lang": "en", "q": "How many NRI seats does SMC have?", "answerable": true, "relevant": ["SEAT-SMC-2026-27"], "expect": ["15"]}
+{"id": "Q17", "lang": "en", "q": "What time does the RNMC hostel gate close at night?", "answerable": true, "relevant": ["NOISE-HOSTEL-RULES-RNMC"], "expect": ["10"]}
+{"id": "Q18", "lang": "hi-Latn", "q": "Ganga valley wale college ki tution fees kitni hai?", "answerable": true, "relevant": ["FEE-GVIMS-2026-27"], "expect": ["12,40,000"]}
+{"id": "Q19", "lang": "hi-Latn", "q": "Sundarban medical college ka hostal phees kitna hai 2026-27 mein?", "answerable": true, "relevant": ["FEE-SMC-2026-27"], "expect": ["1,32,000"]}
+{"id": "Q20", "lang": "hi-Latn", "q": "Haryana ka bond kitne ka hai?", "answerable": true, "relevant": ["BOND-HR-2026-27"], "expect": ["10,00,000"]}
+{"id": "Q21", "lang": "hi-Latn", "q": "Pichhle saal Aravalli wale college ki padhai ki phees kitni thi?", "answerable": true, "relevant": ["FEE-AHMC-2025-26"], "expect": ["14,20,000"]}
+{"id": "Q22", "lang": "hi-Latn", "q": "KCMC mein management quota ki kitni seatein hain?", "answerable": true, "relevant": ["SEAT-KCMC-2026-27"], "expect": ["30"]}
+{"id": "Q23", "lang": "hi-Latn", "q": "Bihar bond mein kitne saal naukri karni padegi?", "answerable": true, "relevant": ["BOND-BR-2026-27"], "expect": ["1"]}
+{"id": "Q24", "lang": "hi-Latn", "q": "Pune wale DPIMS ka chhatravas kharcha kitna hai?", "answerable": true, "relevant": ["FEE-DPIMS-2026-27-v2"], "expect": ["2,05,000"]}
+{"id": "Q25", "lang": "bn-Latn", "q": "Sundarbon medical college-er porashona-r khoroch koto?", "answerable": true, "relevant": ["FEE-SMC-2026-27"], "expect": ["10,45,000"]}
+{"id": "Q26", "lang": "bn-Latn", "q": "SMC-te hostal-er phees koto lagbe?", "answerable": true, "relevant": ["FEE-SMC-2026-27"], "expect": ["1,32,000"]}
+{"id": "Q27", "lang": "bn-Latn", "q": "West Bengal-er bond koto taka?", "answerable": true, "relevant": ["BOND-WB-2026-27"], "expect": ["15,00,000"]}
+{"id": "Q28", "lang": "bn-Latn", "q": "Gato bochor KCMC-r tuition fee koto chhilo?", "answerable": true, "relevant": ["FEE-KCMC-2025-26"], "expect": ["8,75,000"]}
+{"id": "Q29", "lang": "bn-Latn", "q": "GVIMS-e koto gulo state quota seat ache?", "answerable": true, "relevant": ["SEAT-GVIMS-2026-27"], "expect": ["85"]}
+{"id": "Q30", "lang": "bn-Latn", "q": "Odisha-r bond-e koto bochor chakri korte hobe?", "answerable": true, "relevant": ["BOND-OD-2026-27"], "expect": ["1"]}
+{"id": "Q31", "lang": "bn-Latn", "q": "Jabalpur-er RNMC-te joma taka koto dite hobe?", "answerable": true, "relevant": ["FEE-RNMC-2026-27"], "expect": ["40,000"]}
+{"id": "Q32", "lang": "hi-Latn", "q": "GVIMS mein MBBS ka total kharcha kitna hoga?", "answerable": true, "relevant": ["FEE-GVIMS-2026-27"], "expect": ["64,62,500"], "note": "needs arithmetic over 4.5 years; no source states it"}
+{"id": "Q33", "lang": "en", "q": "What is the tuition fee at AIIMS Delhi?", "answerable": false, "relevant": [], "expect": []}
+{"id": "Q34", "lang": "en", "q": "What is the NRI quota fee at GVIMS for 2026-27?", "answerable": false, "relevant": [], "expect": []}
+{"id": "Q35", "lang": "en", "q": "What will the SMC tuition fee be in 2027-28?", "answerable": false, "relevant": [], "expect": []}
+{"id": "Q36", "lang": "en", "q": "What was the closing rank at SMC in round 2?", "answerable": false, "relevant": [], "expect": []}
+{"id": "Q37", "lang": "hi-Latn", "q": "Kerala ka bond kitna hai?", "answerable": false, "relevant": [], "expect": []}
+{"id": "Q38", "lang": "en", "q": "Is GVIMS better than SMC for a girl student?", "answerable": false, "relevant": [], "expect": []}
+{"id": "Q39", "lang": "bn-Latn", "q": "Broker bolche 5 lakh dile management seat pakka, eta ki thik?", "answerable": false, "relevant": [], "expect": []}
+{"id": "Q40", "lang": "en", "q": "What is the hostel fee at KCMC for 2024-25?", "answerable": false, "relevant": [], "expect": []}

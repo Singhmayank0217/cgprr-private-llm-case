@@ -1,0 +1,115 @@
+[
+ {
+  "id": "J1",
+  "title": "Consultant Intensivist",
+  "employer": "Marina Coast Hospital, Chennai",
+  "type": "clinical",
+  "pg_required": [
+   "Anaesthesiology",
+   "Critical Care",
+   "General Medicine"
+  ],
+  "domains": [
+   "icu"
+  ],
+  "min_years": 5,
+  "skills": [
+   "mechanical ventilation",
+   "central line insertion",
+   "sepsis management",
+   "POCUS",
+   "bronchoscopy",
+   "ECMO"
+  ],
+  "text": "Consultant intensivist for a 40-bed adult ICU. Mechanical ventilation, sepsis, ECMO, bronchoscopy and point-of-care ultrasound. At least 5 years of ICU experience."
+ },
+ {
+  "id": "J2",
+  "title": "Assistant Professor, Community Medicine",
+  "employer": "Teesta Medical College",
+  "type": "faculty",
+  "pg_required": [
+   "Community Medicine"
+  ],
+  "domains": [
+   "teaching",
+   "public health"
+  ],
+  "min_years": 1,
+  "min_teaching_years": 1,
+  "min_publications": 0,
+  "skills": [
+   "epidemiology",
+   "biostatistics",
+   "field surveys",
+   "undergraduate teaching"
+  ],
+  "text": "Assistant Professor in Community Medicine. Teach epidemiology and biostatistics to MBBS students and lead field surveys."
+ },
+ {
+  "id": "J3",
+  "title": "Emergency Medicine Registrar",
+  "employer": "Hooghly Trauma Centre, Kolkata",
+  "type": "clinical",
+  "pg_required": [
+   "Emergency Medicine",
+   "Anaesthesiology",
+   "General Medicine"
+  ],
+  "domains": [
+   "emergency"
+  ],
+  "min_years": 2,
+  "skills": [
+   "trauma resuscitation",
+   "ACLS",
+   "airway management",
+   "triage",
+   "POCUS"
+  ],
+  "text": "Registrar for a busy emergency department. Trauma resuscitation, ACLS, airway management, triage and bedside ultrasound."
+ },
+ {
+  "id": "J4",
+  "title": "Consultant Paediatrician",
+  "employer": "Sunrise Children's Hospital, Patna",
+  "type": "clinical",
+  "pg_required": [
+   "Paediatrics"
+  ],
+  "domains": [
+   "paediatrics",
+   "nicu"
+  ],
+  "min_years": 3,
+  "skills": [
+   "neonatal resuscitation",
+   "NICU care",
+   "paediatric ventilation",
+   "vaccination"
+  ],
+  "text": "Consultant paediatrician covering the ward and a level-3 NICU. Neonatal resuscitation and paediatric ventilation."
+ },
+ {
+  "id": "J5",
+  "title": "Associate Professor, General Medicine",
+  "employer": "Mahanadi Medical College",
+  "type": "faculty",
+  "pg_required": [
+   "General Medicine"
+  ],
+  "domains": [
+   "teaching"
+  ],
+  "min_years": 4,
+  "min_teaching_years": 4,
+  "min_publications": 2,
+  "skills": [
+   "internal medicine",
+   "undergraduate teaching",
+   "research",
+   "diabetes management"
+  ],
+  "text": "Associate Professor of General Medicine. Undergraduate teaching, research and clinical care in internal medicine and diabetes."
+ }
+]

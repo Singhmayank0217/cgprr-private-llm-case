@@ -1,0 +1,7 @@
+# Private prototype on synthetic data: keep it out of search engines.
+# For a public build, replace with "Allow: /" and keep the sitemap line.
+User-agent: *
+Disallow: /api/
+Disallow: /
+
+Sitemap: /sitemap.xml

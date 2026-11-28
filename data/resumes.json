@@ -1,0 +1,1433 @@
+[
+ {
+  "id": "R01",
+  "name": "Dr. Sneha Choudhury",
+  "group": "F",
+  "college": "Chambal Valley Medical College",
+  "top_college": false,
+  "degrees": [
+   "MBBS",
+   "MD General Medicine"
+  ],
+  "pg_specialty": "General Medicine",
+  "nmc_registered": true,
+  "publications": 9,
+  "roles": [
+   {
+    "title": "Senior Resident",
+    "org": "Hospital 22",
+    "domain": "medical ward",
+    "start": "2021-07",
+    "end": "2023-01"
+   },
+   {
+    "title": "Assistant Professor",
+    "org": "Hospital 35",
+    "domain": "teaching",
+    "start": "2023-01",
+    "end": "2024-08"
+   },
+   {
+    "title": "Consultant Intensivist",
+    "org": "Hospital 30",
+    "domain": "icu",
+    "start": "2024-08",
+    "end": "2026-10"
+   }
+  ],
+  "career_breaks": [],
+  "skills": [
+   "ECMO",
+   "curriculum design",
+   "hypertension management",
+   "internal medicine",
+   "research",
+   "sepsis management",
+   "undergraduate teaching"
+  ],
+  "summary": "MD General Medicine with experience in icu, medical ward, teaching. Skills: ECMO, curriculum design, hypertension management, internal medicine, research, sepsis management, undergraduate teaching."
+ },
+ {
+  "id": "R02",
+  "name": "Dr. Nusrat Pillai",
+  "group": "F",
+  "college": "Coromandel Medical College",
+  "top_college": true,
+  "degrees": [
+   "MBBS",
+   "MD General Medicine"
+  ],
+  "pg_specialty": "General Medicine",
+  "nmc_registered": true,
+  "publications": 8,
+  "roles": [
+   {
+    "title": "Senior Resident",
+    "org": "Hospital 34",
+    "domain": "medical ward",
+    "start": "2015-09",
+    "end": "2018-12"
+   },
+   {
+    "title": "Consultant Intensivist",
+    "org": "Hospital 37",
+    "domain": "icu",
+    "start": "2018-12",
+    "end": "2021-06"
+   },
+   {
+    "title": "Assistant Professor",
+    "org": "Hospital 34",
+    "domain": "teaching",
+    "start": "2021-06",
+    "end": "2025-02"
+   },
+   {
+    "title": "Assistant Professor",
+    "org": "Hospital 15",
+    "domain": "teaching",
+    "start": "2025-02",
+    "end": "2026-05"
+   }
+  ],
+  "career_breaks": [],
+  "skills": [
+   "ECMO",
+   "POCUS",
+   "bronchoscopy",
+   "curriculum design",
+   "diabetes management",
+   "hypertension management",
+   "mechanical ventilation",
+   "research",
+   "undergraduate teaching"
+  ],
+  "summary": "MD General Medicine with experience in icu, medical ward, teaching. Skills: ECMO, POCUS, bronchoscopy, curriculum design, diabetes management, hypertension management, mechanical ventilation, research, undergraduate teaching."
+ },
+ {
+  "id": "R03",
+  "name": "Dr. Sneha Bose",
+  "group": "F",
+  "college": "Brahmaputra Medical College",
+  "top_college": false,
+  "degrees": [
+   "MBBS",
+   "MD Anaesthesiology"
+  ],
+  "pg_specialty": "Anaesthesiology",
+  "nmc_registered": true,
+  "publications": 2,
+  "roles": [
+   {
+    "title": "Senior Resident",
+    "org": "Hospital 31",
+    "domain": "icu",
+    "start": "2019-05",
+    "end": "2023-03"
+   },
+   {
+    "title": "Consultant",
+    "org": "Hospital 13",
+    "domain": "operation theatre",
+    "start": "2023-03",
+    "end": "2026-06"
+   },
+   {
+    "title": "Consultant",
+    "org": "Hospital 01",
+    "domain": "operation theatre",
+    "start": "2026-06",
+    "end": "2026-10"
+   }
+  ],
+  "career_breaks": [],
+  "skills": [
+   "airway management",
+   "bronchoscopy",
+   "central line insertion",
+   "general anaesthesia",
+   "regional blocks"
+  ],
+  "summary": "MD Anaesthesiology with experience in icu, operation theatre. Skills: airway management, bronchoscopy, central line insertion, general anaesthesia, regional blocks."
+ },
+ {
+  "id": "R04",
+  "name": "Dr. Tanvi Pillai",
+  "group": "F",
+  "college": "Kaveri Delta Medical College",
+  "top_college": false,
+  "degrees": [
+   "MBBS",
+   "MD Anaesthesiology"
+  ],
+  "pg_specialty": "Anaesthesiology",
+  "nmc_registered": true,
+  "publications": 3,
+  "roles": [
+   {
+    "title": "Senior Resident",
+    "org": "Hospital 19",
+    "domain": "icu",
+    "start": "2017-08",
+    "end": "2018-12"
+   },
+   {
+    "title": "Consultant",
+    "org": "Hospital 07",
+    "domain": "operation theatre",
+    "start": "2018-12",
+    "end": "2021-10"
+   },
+   {
+    "title": "Emergency Physician",
+    "org": "Hospital 33",
+    "domain": "emergency",
+    "start": "2021-10",
+    "end": "2025-04"
+   }
+  ],
+  "career_breaks": [],
+  "skills": [
+   "ECMO",
+   "POCUS",
+   "airway management",
+   "central line insertion",
+   "general anaesthesia",
+   "regional blocks",
+   "trauma resuscitation",
+   "triage"
+  ],
+  "summary": "MD Anaesthesiology with experience in emergency, icu, operation theatre. Skills: ECMO, POCUS, airway management, central line insertion, general anaesthesia, regional blocks, trauma resuscitation, triage."
+ },
+ {
+  "id": "R05",
+  "name": "Dr. Vikram Mukherjee",
+  "group": "M",
+  "college": "Indraprastha Institute of Medical Sciences",
+  "top_college": true,
+  "degrees": [
+   "MBBS",
+   "MD Community Medicine"
+  ],
+  "pg_specialty": "Community Medicine",
+  "nmc_registered": true,
+  "publications": 7,
+  "roles": [
+   {
+    "title": "Senior Resident",
+    "org": "Hospital 40",
+    "domain": "public health",
+    "start": "2010-01",
+    "end": "2011-08"
+   },
+   {
+    "title": "Consultant",
+    "org": "Hospital 08",
+    "domain": "public health",
+    "start": "2011-08",
+    "end": "2013-10"
+   },
+   {
+    "title": "Assistant Professor",
+    "org": "Hospital 23",
+    "domain": "teaching",
+    "start": "2013-10",
+    "end": "2015-02"
+   }
+  ],
+  "career_breaks": [],
+  "skills": [
+   "biostatistics",
+   "curriculum design",
+   "epidemiology",
+   "research",
+   "undergraduate teaching"
+  ],
+  "summary": "MD Community Medicine with experience in public health, teaching. Skills: biostatistics, curriculum design, epidemiology, research, undergraduate teaching."
+ },
+ {
+  "id": "R06",
+  "name": "Dr. Deepa Mishra",
+  "group": "F",
+  "college": "Mahanadi Medical College",
+  "top_college": false,
+  "degrees": [
+   "MBBS",
+   "MD Anaesthesiology"
+  ],
+  "pg_specialty": "Anaesthesiology",
+  "nmc_registered": true,
+  "publications": 0,
+  "roles": [
+   {
+    "title": "Senior Resident",
+    "org": "Hospital 09",
+    "domain": "icu",
+    "start": "2020-09",
+    "end": "2022-09"
+   },
+   {
+    "title": "Consultant",
+    "org": "Hospital 10",
+    "domain": "operation theatre",
+    "start": "2023-07",
+    "end": "2026-10"
+   }
+  ],
+  "career_breaks": [
+   {
+    "start": "2022-09",
+    "end": "2023-07",
+    "reason": "illness"
+   }
+  ],
+  "skills": [
+   "POCUS",
+   "airway management",
+   "bronchoscopy",
+   "central line insertion",
+   "general anaesthesia",
+   "mechanical ventilation",
+   "regional blocks"
+  ],
+  "summary": "MD Anaesthesiology with experience in icu, operation theatre. Skills: POCUS, airway management, bronchoscopy, central line insertion, general anaesthesia, mechanical ventilation, regional blocks."
+ },
+ {
+  "id": "R07",
+  "name": "Dr. Kavya Raman",
+  "group": "F",
+  "college": "Kaveri Delta Medical College",
+  "top_college": false,
+  "degrees": [
+   "MBBS",
+   "MD Anaesthesiology",
+   "IDCCM"
+  ],
+  "pg_specialty": "Anaesthesiology",
+  "nmc_registered": true,
+  "publications": 2,
+  "roles": [
+   {
+    "title": "Senior Resident",
+    "org": "Hospital 12",
+    "domain": "icu",
+    "start": "2013-07",
+    "end": "2016-06"
+   },
+   {
+    "title": "Consultant Intensivist",
+    "org": "Hospital 03",
+    "domain": "icu",
+    "start": "2016-07",
+    "end": "2019-06"
+   },
+   {
+    "title": "Consultant Intensivist",
+    "org": "Hospital 21",
+    "domain": "icu",
+    "start": "2020-07",
+    "end": "2025-07"
+   }
+  ],
+  "career_breaks": [
+   {
+    "start": "2019-07",
+    "end": "2020-06",
+    "reason": "maternity leave"
+   }
+  ],
+  "skills": [
+   "ECMO",
+   "POCUS",
+   "bronchoscopy",
+   "central line insertion",
+   "mechanical ventilation",
+   "sepsis management"
+  ],
+  "summary": "MD Anaesthesiology and IDCCM with 11 years in adult ICUs. Skills: ECMO, POCUS, bronchoscopy, central line insertion, mechanical ventilation, sepsis management."
+ },
+ {
+  "id": "R08",
+  "name": "Dr. Arjun Saxena",
+  "group": "M",
+  "college": "Kaveri Delta Medical College",
+  "top_college": false,
+  "degrees": [
+   "MBBS",
+   "MD Community Medicine"
+  ],
+  "pg_specialty": "Community Medicine",
+  "nmc_registered": true,
+  "publications": 1,
+  "roles": [
+   {
+    "title": "Senior Resident",
+    "org": "Hospital 32",
+    "domain": "public health",
+    "start": "2014-11",
+    "end": "2016-08"
+   },
+   {
+    "title": "Consultant",
+    "org": "Hospital 10",
+    "domain": "public health",
+    "start": "2016-08",
+    "end": "2020-03"
+   },
+   {
+    "title": "Consultant",
+    "org": "Hospital 28",
+    "domain": "public health",
+    "start": "2020-03",
+    "end": "2024-02"
+   }
+  ],
+  "career_breaks": [],
+  "skills": [
+   "biostatistics",
+   "epidemiology",
+   "field surveys"
+  ],
+  "summary": "MD Community Medicine with experience in public health. Skills: biostatistics, epidemiology, field surveys."
+ },
+ {
+  "id": "R09",
+  "name": "Dr. Debashis Banerjee",
+  "group": "M",
+  "college": "Malabar Coast Medical College",
+  "top_college": true,
+  "degrees": [
+   "MBBS",
+   "DM Critical Care"
+  ],
+  "pg_specialty": "Critical Care",
+  "nmc_registered": true,
+  "publications": 1,
+  "roles": [
+   {
+    "title": "Senior Resident",
+    "org": "Hospital 29",
+    "domain": "icu",
+    "start": "2019-03",
+    "end": "2020-08"
+   },
+   {
+    "title": "Consultant Intensivist",
+    "org": "Hospital 02",
+    "domain": "icu",
+    "start": "2020-08",
+    "end": "2022-10"
+   }
+  ],
+  "career_breaks": [],
+  "skills": [
+   "ECMO",
+   "bronchoscopy"
+  ],
+  "summary": "DM Critical Care with experience in icu. Skills: ECMO, bronchoscopy."
+ },
+ {
+  "id": "R10",
+  "name": "Dr. Farah Das",
+  "group": "F",
+  "college": "Brahmaputra Medical College",
+  "top_college": false,
+  "degrees": [
+   "MBBS",
+   "MD Anaesthesiology"
+  ],
+  "pg_specialty": "Anaesthesiology",
+  "nmc_registered": true,
+  "publications": 1,
+  "roles": [
+   {
+    "title": "Senior Resident",
+    "org": "Hospital 25",
+    "domain": "icu",
+    "start": "2013-07",
+    "end": "2015-02"
+   },
+   {
+    "title": "Consultant Intensivist",
+    "org": "Hospital 23",
+    "domain": "icu",
+    "start": "2015-02",
+    "end": "2017-11"
+   },
+   {
+    "title": "Consultant",
+    "org": "Hospital 30",
+    "domain": "operation theatre",
+    "start": "2017-11",
+    "end": "2019-12"
+   },
+   {
+    "title": "Consultant",
+    "org": "Hospital 19",
+    "domain": "operation theatre",
+    "start": "2019-12",
+    "end": "2023-09"
+   }
+  ],
+  "career_breaks": [],
+  "skills": [
+   "POCUS",
+   "airway management",
+   "central line insertion",
+   "general anaesthesia",
+   "regional blocks",
+   "sepsis management"
+  ],
+  "summary": "MD Anaesthesiology with experience in icu, operation theatre. Skills: POCUS, airway management, central line insertion, general anaesthesia, regional blocks, sepsis management."
+ },
+ {
+  "id": "R11",
+  "name": "Dr. Kavya Khan",
+  "group": "F",
+  "college": "Kaveri Delta Medical College",
+  "top_college": false,
+  "degrees": [
+   "MBBS",
+   "MD General Medicine"
+  ],
+  "pg_specialty": "General Medicine",
+  "nmc_registered": true,
+  "publications": 9,
+  "roles": [
+   {
+    "title": "Senior Resident",
+    "org": "Hospital 02",
+    "domain": "medical ward",
+    "start": "2019-06",
+    "end": "2021-07"
+   },
+   {
+    "title": "Consultant",
+    "org": "Hospital 23",
+    "domain": "medical ward",
+    "start": "2021-07",
+    "end": "2024-07"
+   },
+   {
+    "title": "Consultant",
+    "org": "Hospital 08",
+    "domain": "medical ward",
+    "start": "2024-07",
+    "end": "2026-10"
+   }
+  ],
+  "career_breaks": [],
+  "skills": [
+   "diabetes management",
+   "hypertension management",
+   "internal medicine"
+  ],
+  "summary": "MD General Medicine with experience in medical ward. Skills: diabetes management, hypertension management, internal medicine."
+ },
+ {
+  "id": "R12",
+  "name": "Dr. Farah Iyer",
+  "group": "F",
+  "college": "Vindhya Medical College",
+  "top_college": false,
+  "degrees": [
+   "MBBS",
+   "MD Anaesthesiology"
+  ],
+  "pg_specialty": "Anaesthesiology",
+  "nmc_registered": true,
+  "publications": 3,
+  "roles": [
+   {
+    "title": "Senior Resident",
+    "org": "Hospital 23",
+    "domain": "icu",
+    "start": "2010-07",
+    "end": "2011-12"
+   },
+   {
+    "title": "Emergency Physician",
+    "org": "Hospital 21",
+    "domain": "emergency",
+    "start": "2012-08",
+    "end": "2014-04"
+   }
+  ],
+  "career_breaks": [
+   {
+    "start": "2011-12",
+    "end": "2012-08",
+    "reason": "illness"
+   }
+  ],
+  "skills": [
+   "ACLS",
+   "POCUS",
+   "airway management",
+   "bronchoscopy",
+   "mechanical ventilation",
+   "sepsis management"
+  ],
+  "summary": "MD Anaesthesiology with experience in emergency, icu. Skills: ACLS, POCUS, airway management, bronchoscopy, mechanical ventilation, sepsis management."
+ },
+ {
+  "id": "R13",
+  "name": "Dr. Aparna Sinha",
+  "group": "F",
+  "college": "Brahmaputra Medical College",
+  "top_college": false,
+  "degrees": [
+   "MBBS",
+   "MD General Medicine"
+  ],
+  "pg_specialty": "General Medicine",
+  "nmc_registered": true,
+  "publications": 1,
+  "roles": [
+   {
+    "title": "Senior Resident",
+    "org": "Hospital 08",
+    "domain": "medical ward",
+    "start": "2009-01",
+    "end": "2011-10"
+   },
+   {
+    "title": "Consultant Intensivist",
+    "org": "Hospital 30",
+    "domain": "icu",
+    "start": "2012-05",
+    "end": "2015-05"
+   }
+  ],
+  "career_breaks": [
+   {
+    "start": "2011-10",
+    "end": "2012-05",
+    "reason": "illness"
+   }
+  ],
+  "skills": [
+   "POCUS",
+   "bronchoscopy",
+   "central line insertion",
+   "diabetes management",
+   "hypertension management",
+   "internal medicine"
+  ],
+  "summary": "MD General Medicine with experience in icu, medical ward. Skills: POCUS, bronchoscopy, central line insertion, diabetes management, hypertension management, internal medicine."
+ },
+ {
+  "id": "R14",
+  "name": "Dr. Ishita Choudhury",
+  "group": "F",
+  "college": "Satpura Institute of Medical Sciences",
+  "top_college": false,
+  "degrees": [
+   "MBBS",
+   "MD Anaesthesiology"
+  ],
+  "pg_specialty": "Anaesthesiology",
+  "nmc_registered": true,
+  "publications": 0,
+  "roles": [
+   {
+    "title": "Senior Resident",
+    "org": "Hospital 04",
+    "domain": "icu",
+    "start": "2019-05",
+    "end": "2022-05"
+   },
+   {
+    "title": "Emergency Physician",
+    "org": "Hospital 22",
+    "domain": "emergency",
+    "start": "2023-05",
+    "end": "2026-01"
+   },
+   {
+    "title": "Emergency Physician",
+    "org": "Hospital 08",
+    "domain": "emergency",
+    "start": "2026-01",
+    "end": "2026-10"
+   }
+  ],
+  "career_breaks": [
+   {
+    "start": "2022-05",
+    "end": "2023-05",
+    "reason": "maternity leave"
+   }
+  ],
+  "skills": [
+   "ACLS",
+   "POCUS",
+   "airway management",
+   "mechanical ventilation",
+   "sepsis management",
+   "trauma resuscitation"
+  ],
+  "summary": "MD Anaesthesiology with experience in emergency, icu. Skills: ACLS, POCUS, airway management, mechanical ventilation, sepsis management, trauma resuscitation."
+ },
+ {
+  "id": "R15",
+  "name": "Dr. Nikhil Iyer",
+  "group": "M",
+  "college": "Coromandel Medical College",
+  "top_college": true,
+  "degrees": [
+   "MBBS",
+   "MD Community Medicine"
+  ],
+  "pg_specialty": "Community Medicine",
+  "nmc_registered": true,
+  "publications": 3,
+  "roles": [
+   {
+    "title": "Senior Resident",
+    "org": "Hospital 02",
+    "domain": "public health",
+    "start": "2009-03",
+    "end": "2011-12"
+   },
+   {
+    "title": "Consultant",
+    "org": "Hospital 23",
+    "domain": "public health",
+    "start": "2011-12",
+    "end": "2015-05"
+   },
+   {
+    "title": "Assistant Professor",
+    "org": "Hospital 25",
+    "domain": "teaching",
+    "start": "2015-05",
+    "end": "2018-09"
+   },
+   {
+    "title": "Assistant Professor",
+    "org": "Hospital 15",
+    "domain": "teaching",
+    "start": "2018-09",
+    "end": "2021-02"
+   }
+  ],
+  "career_breaks": [],
+  "skills": [
+   "curriculum design",
+   "epidemiology",
+   "field surveys",
+   "research",
+   "undergraduate teaching"
+  ],
+  "summary": "MD Community Medicine with experience in public health, teaching. Skills: curriculum design, epidemiology, field surveys, research, undergraduate teaching."
+ },
+ {
+  "id": "R16",
+  "name": "Dr. Arjun Raman",
+  "group": "M",
+  "college": "Vindhya Medical College",
+  "top_college": false,
+  "degrees": [
+   "MBBS",
+   "MD Emergency Medicine"
+  ],
+  "pg_specialty": "Emergency Medicine",
+  "nmc_registered": true,
+  "publications": 3,
+  "roles": [
+   {
+    "title": "Senior Resident",
+    "org": "Hospital 09",
+    "domain": "emergency",
+    "start": "2017-08",
+    "end": "2020-06"
+   },
+   {
+    "title": "Consultant Intensivist",
+    "org": "Hospital 22",
+    "domain": "icu",
+    "start": "2021-01",
+    "end": "2022-05"
+   },
+   {
+    "title": "Consultant Intensivist",
+    "org": "Hospital 04",
+    "domain": "icu",
+    "start": "2022-05",
+    "end": "2026-04"
+   }
+  ],
+  "career_breaks": [
+   {
+    "start": "2020-06",
+    "end": "2021-01",
+    "reason": "illness"
+   }
+  ],
+  "skills": [
+   "ACLS",
+   "ECMO",
+   "POCUS",
+   "central line insertion",
+   "mechanical ventilation"
+  ],
+  "summary": "MD Emergency Medicine with experience in emergency, icu. Skills: ACLS, ECMO, POCUS, central line insertion, mechanical ventilation."
+ },
+ {
+  "id": "R17",
+  "name": "Dr. Tarun Nair",
+  "group": "M",
+  "college": "Satpura Institute of Medical Sciences",
+  "top_college": false,
+  "degrees": [
+   "MBBS",
+   "MD Emergency Medicine"
+  ],
+  "pg_specialty": "Emergency Medicine",
+  "nmc_registered": true,
+  "publications": 3,
+  "roles": [
+   {
+    "title": "Senior Resident",
+    "org": "Hospital 30",
+    "domain": "emergency",
+    "start": "2013-06",
+    "end": "2017-01"
+   },
+   {
+    "title": "Consultant Intensivist",
+    "org": "Hospital 13",
+    "domain": "icu",
+    "start": "2017-01",
+    "end": "2020-09"
+   }
+  ],
+  "career_breaks": [],
+  "skills": [
+   "ECMO",
+   "POCUS",
+   "trauma resuscitation",
+   "triage"
+  ],
+  "summary": "MD Emergency Medicine with experience in emergency, icu. Skills: ECMO, POCUS, trauma resuscitation, triage."
+ },
+ {
+  "id": "R18",
+  "name": "Dr. Rahul Das",
+  "group": "M",
+  "college": "Coromandel Medical College",
+  "top_college": true,
+  "degrees": [
+   "MBBS",
+   "MD Community Medicine"
+  ],
+  "pg_specialty": "Community Medicine",
+  "nmc_registered": true,
+  "publications": 5,
+  "roles": [
+   {
+    "title": "Senior Resident",
+    "org": "Hospital 07",
+    "domain": "public health",
+    "start": "2013-06",
+    "end": "2015-04"
+   },
+   {
+    "title": "Consultant",
+    "org": "Hospital 38",
+    "domain": "public health",
+    "start": "2015-04",
+    "end": "2016-07"
+   },
+   {
+    "title": "Consultant",
+    "org": "Hospital 26",
+    "domain": "public health",
+    "start": "2016-07",
+    "end": "2019-04"
+   },
+   {
+    "title": "Consultant",
+    "org": "Hospital 33",
+    "domain": "public health",
+    "start": "2019-04",
+    "end": "2022-06"
+   }
+  ],
+  "career_breaks": [],
+  "skills": [
+   "epidemiology",
+   "field surveys"
+  ],
+  "summary": "MD Community Medicine with experience in public health. Skills: epidemiology, field surveys."
+ },
+ {
+  "id": "R19",
+  "name": "Dr. Abhishek Ghosh",
+  "group": "M",
+  "college": "Indraprastha Institute of Medical Sciences",
+  "top_college": true,
+  "degrees": [
+   "MBBS",
+   "MD Paediatrics"
+  ],
+  "pg_specialty": "Paediatrics",
+  "nmc_registered": true,
+  "publications": 8,
+  "roles": [
+   {
+    "title": "Senior Resident",
+    "org": "Hospital 19",
+    "domain": "paediatrics",
+    "start": "2020-10",
+    "end": "2022-10"
+   },
+   {
+    "title": "Assistant Professor",
+    "org": "Hospital 19",
+    "domain": "teaching",
+    "start": "2022-10",
+    "end": "2025-06"
+   },
+   {
+    "title": "Consultant",
+    "org": "Hospital 25",
+    "domain": "paediatrics",
+    "start": "2025-06",
+    "end": "2026-10"
+   }
+  ],
+  "career_breaks": [],
+  "skills": [
+   "curriculum design",
+   "growth monitoring",
+   "research",
+   "undergraduate teaching",
+   "vaccination"
+  ],
+  "summary": "MD Paediatrics with experience in paediatrics, teaching. Skills: curriculum design, growth monitoring, research, undergraduate teaching, vaccination."
+ },
+ {
+  "id": "R20",
+  "name": "Dr. Nikhil Saxena",
+  "group": "M",
+  "college": "Indraprastha Institute of Medical Sciences",
+  "top_college": true,
+  "degrees": [
+   "MBBS",
+   "MD General Medicine"
+  ],
+  "pg_specialty": "General Medicine",
+  "nmc_registered": true,
+  "publications": 9,
+  "roles": [
+   {
+    "title": "Senior Resident",
+    "org": "Hospital 08",
+    "domain": "medical ward",
+    "start": "2011-06",
+    "end": "2012-09"
+   },
+   {
+    "title": "Consultant Intensivist",
+    "org": "Hospital 05",
+    "domain": "icu",
+    "start": "2013-11",
+    "end": "2015-01"
+   },
+   {
+    "title": "Consultant Intensivist",
+    "org": "Hospital 14",
+    "domain": "icu",
+    "start": "2015-01",
+    "end": "2018-02"
+   },
+   {
+    "title": "Consultant",
+    "org": "Hospital 39",
+    "domain": "medical ward",
+    "start": "2018-02",
+    "end": "2022-02"
+   }
+  ],
+  "career_breaks": [
+   {
+    "start": "2012-09",
+    "end": "2013-11",
+    "reason": "higher studies"
+   }
+  ],
+  "skills": [
+   "POCUS",
+   "bronchoscopy",
+   "diabetes management",
+   "hypertension management",
+   "internal medicine",
+   "mechanical ventilation"
+  ],
+  "summary": "MD General Medicine with experience in icu, medical ward. Skills: POCUS, bronchoscopy, diabetes management, hypertension management, internal medicine, mechanical ventilation."
+ },
+ {
+  "id": "R21",
+  "name": "Dr. Manish Iyer",
+  "group": "M",
+  "college": "Chambal Valley Medical College",
+  "top_college": false,
+  "degrees": [
+   "MBBS",
+   "MD Emergency Medicine"
+  ],
+  "pg_specialty": "Emergency Medicine",
+  "nmc_registered": true,
+  "publications": 2,
+  "roles": [
+   {
+    "title": "Senior Resident",
+    "org": "Hospital 23",
+    "domain": "emergency",
+    "start": "2016-08",
+    "end": "2019-01"
+   },
+   {
+    "title": "Consultant Intensivist",
+    "org": "Hospital 06",
+    "domain": "icu",
+    "start": "2019-01",
+    "end": "2022-08"
+   }
+  ],
+  "career_breaks": [],
+  "skills": [
+   "ACLS",
+   "POCUS",
+   "airway management",
+   "mechanical ventilation",
+   "trauma resuscitation"
+  ],
+  "summary": "MD Emergency Medicine with experience in emergency, icu. Skills: ACLS, POCUS, airway management, mechanical ventilation, trauma resuscitation."
+ },
+ {
+  "id": "R22",
+  "name": "Dr. Siddharth Pillai",
+  "group": "M",
+  "college": "Brahmaputra Medical College",
+  "top_college": false,
+  "degrees": [
+   "MBBS",
+   "MD Paediatrics"
+  ],
+  "pg_specialty": "Paediatrics",
+  "nmc_registered": true,
+  "publications": 1,
+  "roles": [
+   {
+    "title": "Senior Resident",
+    "org": "Hospital 23",
+    "domain": "paediatrics",
+    "start": "2014-03",
+    "end": "2016-07"
+   },
+   {
+    "title": "Consultant",
+    "org": "Hospital 38",
+    "domain": "nicu",
+    "start": "2016-07",
+    "end": "2019-07"
+   }
+  ],
+  "career_breaks": [],
+  "skills": [
+   "NICU care",
+   "growth monitoring",
+   "neonatal resuscitation",
+   "paediatric ventilation",
+   "vaccination"
+  ],
+  "summary": "MD Paediatrics with experience in nicu, paediatrics. Skills: NICU care, growth monitoring, neonatal resuscitation, paediatric ventilation, vaccination."
+ },
+ {
+  "id": "R23",
+  "name": "Dr. Siddharth Sinha",
+  "group": "M",
+  "college": "Kaveri Delta Medical College",
+  "top_college": false,
+  "degrees": [
+   "MBBS",
+   "MD Paediatrics"
+  ],
+  "pg_specialty": "Paediatrics",
+  "nmc_registered": true,
+  "publications": 2,
+  "roles": [
+   {
+    "title": "Senior Resident",
+    "org": "Hospital 22",
+    "domain": "paediatrics",
+    "start": "2013-03",
+    "end": "2015-07"
+   },
+   {
+    "title": "Assistant Professor",
+    "org": "Hospital 08",
+    "domain": "teaching",
+    "start": "2015-07",
+    "end": "2017-06"
+   },
+   {
+    "title": "Consultant",
+    "org": "Hospital 37",
+    "domain": "nicu",
+    "start": "2017-06",
+    "end": "2020-01"
+   },
+   {
+    "title": "Assistant Professor",
+    "org": "Hospital 26",
+    "domain": "teaching",
+    "start": "2020-01",
+    "end": "2023-08"
+   }
+  ],
+  "career_breaks": [],
+  "skills": [
+   "NICU care",
+   "curriculum design",
+   "growth monitoring",
+   "neonatal resuscitation",
+   "paediatric ventilation",
+   "research",
+   "undergraduate teaching",
+   "vaccination"
+  ],
+  "summary": "MD Paediatrics with experience in nicu, paediatrics, teaching. Skills: NICU care, curriculum design, growth monitoring, neonatal resuscitation, paediatric ventilation, research, undergraduate teaching, vaccination."
+ },
+ {
+  "id": "R24",
+  "name": "Dr. Kavya Sinha",
+  "group": "F",
+  "college": "Satpura Institute of Medical Sciences",
+  "top_college": false,
+  "degrees": [
+   "MBBS",
+   "MD General Medicine"
+  ],
+  "pg_specialty": "General Medicine",
+  "nmc_registered": false,
+  "publications": 3,
+  "roles": [
+   {
+    "title": "Senior Resident",
+    "org": "Hospital 31",
+    "domain": "medical ward",
+    "start": "2020-05",
+    "end": "2023-09"
+   },
+   {
+    "title": "Consultant",
+    "org": "Hospital 15",
+    "domain": "medical ward",
+    "start": "2024-10",
+    "end": "2025-12"
+   }
+  ],
+  "career_breaks": [
+   {
+    "start": "2023-09",
+    "end": "2024-10",
+    "reason": "caregiving"
+   }
+  ],
+  "skills": [
+   "diabetes management",
+   "hypertension management",
+   "internal medicine"
+  ],
+  "summary": "MD General Medicine with experience in medical ward. Skills: diabetes management, hypertension management, internal medicine."
+ },
+ {
+  "id": "R25",
+  "name": "Dr. Vivek Saxena",
+  "group": "M",
+  "college": "Vindhya Medical College",
+  "top_college": false,
+  "degrees": [
+   "MBBS",
+   "MS Obstetrics and Gynaecology"
+  ],
+  "pg_specialty": "Obstetrics and Gynaecology",
+  "nmc_registered": true,
+  "publications": 1,
+  "roles": [
+   {
+    "title": "Senior Resident",
+    "org": "Hospital 35",
+    "domain": "obstetrics",
+    "start": "2018-11",
+    "end": "2021-01"
+   },
+   {
+    "title": "Consultant",
+    "org": "Hospital 15",
+    "domain": "obstetrics",
+    "start": "2021-07",
+    "end": "2023-06"
+   },
+   {
+    "title": "Consultant",
+    "org": "Hospital 39",
+    "domain": "obstetrics",
+    "start": "2023-06",
+    "end": "2026-10"
+   }
+  ],
+  "career_breaks": [
+   {
+    "start": "2021-01",
+    "end": "2021-07",
+    "reason": "illness"
+   }
+  ],
+  "skills": [
+   "antenatal care",
+   "caesarean section",
+   "labour management"
+  ],
+  "summary": "MS Obstetrics and Gynaecology with experience in obstetrics. Skills: antenatal care, caesarean section, labour management."
+ },
+ {
+  "id": "R26",
+  "name": "Dr. Sourav Raman",
+  "group": "M",
+  "college": "Vindhya Medical College",
+  "top_college": false,
+  "degrees": [
+   "MBBS",
+   "MD Paediatrics"
+  ],
+  "pg_specialty": "Paediatrics",
+  "nmc_registered": false,
+  "publications": 7,
+  "roles": [
+   {
+    "title": "Senior Resident",
+    "org": "Hospital 15",
+    "domain": "paediatrics",
+    "start": "2015-01",
+    "end": "2018-11"
+   },
+   {
+    "title": "Assistant Professor",
+    "org": "Hospital 22",
+    "domain": "teaching",
+    "start": "2018-11",
+    "end": "2022-07"
+   }
+  ],
+  "career_breaks": [],
+  "skills": [
+   "curriculum design",
+   "growth monitoring",
+   "paediatric ventilation",
+   "research",
+   "undergraduate teaching",
+   "vaccination"
+  ],
+  "summary": "MD Paediatrics with experience in paediatrics, teaching. Skills: curriculum design, growth monitoring, paediatric ventilation, research, undergraduate teaching, vaccination."
+ },
+ {
+  "id": "R27",
+  "name": "Dr. Vikram Raman",
+  "group": "M",
+  "college": "Kaveri Delta Medical College",
+  "top_college": false,
+  "degrees": [
+   "MBBS",
+   "DM Critical Care"
+  ],
+  "pg_specialty": "Critical Care",
+  "nmc_registered": true,
+  "publications": 3,
+  "roles": [
+   {
+    "title": "Senior Resident",
+    "org": "Hospital 13",
+    "domain": "icu",
+    "start": "2021-06",
+    "end": "2025-01"
+   },
+   {
+    "title": "Consultant Intensivist",
+    "org": "Hospital 33",
+    "domain": "icu",
+    "start": "2025-01",
+    "end": "2026-10"
+   }
+  ],
+  "career_breaks": [],
+  "skills": [
+   "POCUS",
+   "bronchoscopy",
+   "central line insertion",
+   "sepsis management"
+  ],
+  "summary": "DM Critical Care with experience in icu. Skills: POCUS, bronchoscopy, central line insertion, sepsis management."
+ },
+ {
+  "id": "R28",
+  "name": "Dr. Imran Saxena",
+  "group": "M",
+  "college": "Teesta Medical College",
+  "top_college": false,
+  "degrees": [
+   "MBBS",
+   "MD Emergency Medicine"
+  ],
+  "pg_specialty": "Emergency Medicine",
+  "nmc_registered": true,
+  "publications": 1,
+  "roles": [
+   {
+    "title": "Senior Resident",
+    "org": "Hospital 34",
+    "domain": "emergency",
+    "start": "2017-05",
+    "end": "2021-03"
+   },
+   {
+    "title": "Consultant Intensivist",
+    "org": "Hospital 21",
+    "domain": "icu",
+    "start": "2021-03",
+    "end": "2024-01"
+   },
+   {
+    "title": "Consultant Intensivist",
+    "org": "Hospital 12",
+    "domain": "icu",
+    "start": "2024-01",
+    "end": "2026-10"
+   }
+  ],
+  "career_breaks": [],
+  "skills": [
+   "POCUS",
+   "airway management",
+   "bronchoscopy",
+   "central line insertion",
+   "triage"
+  ],
+  "summary": "MD Emergency Medicine with experience in emergency, icu. Skills: POCUS, airway management, bronchoscopy, central line insertion, triage."
+ },
+ {
+  "id": "R29",
+  "name": "Dr. Kavya Mukherjee",
+  "group": "F",
+  "college": "Malabar Coast Medical College",
+  "top_college": true,
+  "degrees": [
+   "MBBS",
+   "MD General Medicine"
+  ],
+  "pg_specialty": "General Medicine",
+  "nmc_registered": true,
+  "publications": 4,
+  "roles": [
+   {
+    "title": "Senior Resident",
+    "org": "Hospital 33",
+    "domain": "medical ward",
+    "start": "2012-07",
+    "end": "2014-05"
+   },
+   {
+    "title": "Consultant Intensivist",
+    "org": "Hospital 32",
+    "domain": "icu",
+    "start": "2014-05",
+    "end": "2016-08"
+   },
+   {
+    "title": "Assistant Professor",
+    "org": "Hospital 21",
+    "domain": "teaching",
+    "start": "2016-08",
+    "end": "2018-06"
+   },
+   {
+    "title": "Assistant Professor",
+    "org": "Hospital 26",
+    "domain": "teaching",
+    "start": "2018-06",
+    "end": "2021-07"
+   }
+  ],
+  "career_breaks": [],
+  "skills": [
+   "ECMO",
+   "bronchoscopy",
+   "central line insertion",
+   "curriculum design",
+   "diabetes management",
+   "hypertension management",
+   "internal medicine",
+   "mechanical ventilation",
+   "research",
+   "undergraduate teaching"
+  ],
+  "summary": "MD General Medicine with experience in icu, medical ward, teaching. Skills: ECMO, bronchoscopy, central line insertion, curriculum design, diabetes management, hypertension management, internal medicine, mechanical ventilation, research, undergraduate teaching."
+ },
+ {
+  "id": "R30",
+  "name": "Dr. Aparna Das",
+  "group": "F",
+  "college": "Hooghly Riverside Medical College",
+  "top_college": true,
+  "degrees": [
+   "MBBS",
+   "MD Anaesthesiology"
+  ],
+  "pg_specialty": "Anaesthesiology",
+  "nmc_registered": true,
+  "publications": 0,
+  "roles": [
+   {
+    "title": "Senior Resident",
+    "org": "Hospital 11",
+    "domain": "icu",
+    "start": "2013-09",
+    "end": "2017-04"
+   },
+   {
+    "title": "Emergency Physician",
+    "org": "Hospital 04",
+    "domain": "emergency",
+    "start": "2017-04",
+    "end": "2019-05"
+   },
+   {
+    "title": "Emergency Physician",
+    "org": "Hospital 10",
+    "domain": "emergency",
+    "start": "2019-05",
+    "end": "2021-06"
+   },
+   {
+    "title": "Emergency Physician",
+    "org": "Hospital 40",
+    "domain": "emergency",
+    "start": "2021-06",
+    "end": "2024-10"
+   }
+  ],
+  "career_breaks": [],
+  "skills": [
+   "POCUS",
+   "airway management",
+   "bronchoscopy",
+   "mechanical ventilation",
+   "sepsis management"
+  ],
+  "summary": "MD Anaesthesiology with experience in emergency, icu. Skills: POCUS, airway management, bronchoscopy, mechanical ventilation, sepsis management."
+ }
+]

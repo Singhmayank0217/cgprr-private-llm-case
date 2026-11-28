@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Private LLM on one RTX 6000: design note</title>
+<style>
+@page { size: A4; margin: 12mm 13mm 13mm 13mm; }
+:root { --ink:#1b1a17; --muted:#5f5a50; --line:#d9d3c7; --navy:#1d2b4f; --gold:#9a6a12; --bad:#9b2f1b; --ok:#2f6b3a; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font: 8.6pt/1.38 "Charter", "Iowan Old Style", Georgia, serif; color: var(--ink); margin: 0; }
+h1 { font-size: 17pt; margin: 0 0 1mm; color: var(--navy); letter-spacing: -.01em; }
+h2 { font: 700 10.5pt/1.2 "Segoe UI", Arial, sans-serif; color: var(--navy); margin: 3.2mm 0 1.2mm; padding-top: 1.6mm; border-top: .6pt solid var(--line); }
+h3 { font: 700 8.6pt/1.25 "Segoe UI", Arial, sans-serif; margin: 2.2mm 0 .8mm; }
+p { margin: 0 0 1.5mm; }
+ul, ol { margin: 0 0 1.5mm; padding-left: 4.5mm; }
+li { margin: 0 0 .5mm; }
+table { border-collapse: collapse; width: 100%; margin: 1mm 0 2mm; font: 7.7pt/1.3 "Segoe UI", Arial, sans-serif; }
+th { text-align: left; font-weight: 700; border-bottom: .8pt solid var(--ink); padding: .8mm 1.4mm; }
+td { border-bottom: .4pt solid var(--line); padding: .7mm 1.4mm; vertical-align: top; }
+td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.meta { font: 8pt "Segoe UI", Arial, sans-serif; color: var(--muted); margin-bottom: 3mm; }
+.ask { border: .8pt solid var(--navy); padding: 2mm 3mm; margin: 2mm 0; }
+.ask h3 { margin-top: 0; color: var(--navy); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.small { font-size: 7.8pt; }
+.muted { color: var(--muted); }
+.page { page-break-after: always; }
+.k { font-weight: 700; }
+code { font: 7.6pt Consolas, monospace; }
+.bad { color: var(--bad); font-weight: 700; } .ok { color: var(--ok); font-weight: 700; }
+.foot { font: 7pt "Segoe UI", Arial, sans-serif; color: var(--muted); margin-top: 2mm; }
+</style>
+</head>
+<body>
+
+<!-- ============================== PAGE 1: EXECUTIVE SUMMARY (G1) -->
+<section class="page">
+<h1>Private LLM on one RTX 6000: what I'll build, what it costs, what I need from you</h1>
+<div class="meta">Design note for the CGPRR group · NEET.info Counsellor Assist and Hirrx Match · prepared by [your name] · 27 November 2026 · all company figures are case data; calculations in <code>calculations.xlsx</code>, code in the repository</div>
+
+<p><span class="k">The short version.</span> Both products can go live on the card you bought by 15 March 2027, but not in the shape the draft plan assumes. A 32-billion-parameter model answering every turn with a 3,200-token prompt does not fit this GPU: on result day it needs about 20 times the compute the card has, and even with the card to itself Model L takes 12.7 s to finish a long answer against a 9 s target. So I'm changing the design, not the hardware.</p>
+
+<h3>What I'll build</h3>
+<ul>
+<li><b>Counsellor Assist.</b> Fee, bond, seat and cut-off figures come from a verified table, copied character for character from the official notice and cited to the row. The language model writes the sentences around the number; it never types the number. Every answer passes a numeric guard: a sentence whose figure isn't in the chunk it cites is dropped, and if nothing survives the assistant says it doesn't know and offers a counsellor call-back. Notices are filtered by session year and status before retrieval, so a 2025-26 PDF can't answer a 2026-27 question (11 of the pilot's 14 wrong fees).</li>
+<li><b>Hirrx Match.</b> Eligibility is a rule check (PG subject, NMC registration, faculty norms). The score is a visible sum of experience, skills, similarity and, for faculty, publications. Explanations are generated from those parts only, so they cannot mention a career break. A fairness report runs on every release.</li>
+<li><b>Models.</b> <b>Model M (14B), 4-bit weights with an 8-bit KV cache</b>, served with continuous batching, chunked prefill and prefix caching. bge-m3 for multilingual retrieval and a small re-ranker. Model S (8B) for overnight resume extraction and as the result-day fallback.</li>
+</ul>
+
+<h3>What it costs (three years from December 2026)</h3>
+<table>
+<tr><th>Plan</th><th class="n">Infrastructure</th><th class="n">People</th><th class="n">Total</th><th class="n">₹ / 1,000 chats</th></tr>
+<tr><td>On-premises, one GPU (recommended)</td><td class="n">₹22.5 L</td><td class="n">₹53.6 L</td><td class="n"><b>₹76.1 L</b></td><td class="n">640 (235 excl. people)</td></tr>
+<tr><td>On-premises, two GPUs</td><td class="n">₹32.7 L</td><td class="n">₹53.6 L</td><td class="n">₹86.3 L</td><td class="n">747</td></tr>
+<tr><td>Cloud API at the brief's token budget (not allowed for personal data)</td><td class="n">₹102.2 L tokens</td><td class="n">₹44.8 L</td><td class="n">₹147.0 L</td><td class="n">1,092</td></tr>
+</table>
+<p class="small">People are 70% of the cost; the GPU decision is worth about ₹10 L either way. My own time is costed at a placeholder ₹1.0 L/month (one cell in the workbook). Ranking a resume costs about ₹1.94 fully loaded. With the workstation already bought, on-premises beats the cloud price above about 1,700 chats a day; the forecast averages about 8,500.</p>
+
+<h3>When, and how good</h3>
+<p>Launch 15 March 2027 for normal traffic (peak 263 chats/hour: 15% of one card). The Hirrx backlog of 2,40,000 resumes takes 17.5 GPU-hours, or three nights in late January. It doesn't go live until it clears the release gate on a 500-question golden set that two counsellors build in three weeks: <b>zero wrong fee or bond figures</b>, 100% numeric faithfulness, citation precision ≥ 0.98, recall@5 ≥ 0.90 in every language, correct refusal on ≥ 95% of unanswerable questions, and p95 under 2.5 s to first token and 9 s to full answer. The prototype meets every threshold on my synthetic set (answer accuracy 96.9% against 40.6% for the pilot pipeline), which proves the mechanism, not the product.</p>
+
+<div class="ask"><h3>What I need you to decide this week</h3>
+<ol>
+<li><b>Approve the rule that the model never states a figure it didn't copy from a cited row.</b> Some answers will become "here is the official notice and a counsellor will call you". C4 explains why that is cheaper than a guess.</li>
+<li><b>Don't buy the second GPU yet.</b> Let me measure April–May traffic. If one chat costs more than 0.70 GPU-seconds, one card can't carry the June evening peak, and I'll ask for the ₹8.9 L card by 30 April. My model puts the figure at 0.90–1.53 s, so I expect to ask.</li>
+<li><b>Choose a result-day policy.</b> Result day needs 3.5 to 6 cards' worth of compute, and no purchase fixes that. My default: answer figures from tables, switch to Model S, limit each family to 4 turns, and show a waiting room with a call-back. The alternative is to send anonymised, non-personal general questions to the cloud model (about ₹12,000 for the day). That second option is a call on your "no outside AI" line, so it's yours to make.</li>
+<li><b>Lend me two senior counsellors for three weeks from 15 December</b> to build the golden set. Without it there is no honest go/no-go.</li>
+<li><b>Let me remove the 2025-26 fee PDFs today and answer the DPDP request in Incident 2 this week</b>, with counsel (D3).</li>
+</ol></div>
+</section>
+
+<!-- ============================== PART B -->
+<section>
+<h2>B · Systems arithmetic: will one GPU do it?</h2>
+<p class="small muted">GB = 10<sup>9</sup> bytes throughout (if the card is really 48 GiB there is 7% more room). Effective bandwidth is taken from Exhibit 3, not the datasheet: at batch 1, decode reads every weight once per token, so tokens/s × weight-GB is what our card and kernels actually deliver (L: 36 × 19.0 = 684 GB/s; M: 659; S: 614; XL: 608). Prefill compute: 364 TFLOPS dense FP16 × 50% utilisation = 182 TFLOPS usable. 4-bit weight-only kernels dequantise to FP16, so prefill doesn't get faster with quantisation.</p>
+
+<h3>B1 · KV cache and concurrent chats</h3>
+<p>KV bytes per token = 2 (K and V) × layers × KV heads × head dim × bytes per value. With GQA it is the 8 KV heads, not the query heads, that count.</p>
+<table>
+<tr><th>Model</th><th>KV</th><th class="n">Per token</th><th class="n">Per 3,500-token chat</th><th class="n">Free after weights and 10% of 48 GB</th><th class="n">Concurrent chats</th><th class="n">If overhead = 10% of weights</th></tr>
+<tr><td>L (64 / 8 / 128)</td><td>16-bit</td><td class="n">2·64·8·128·2 = 262,144 B (256 KiB)</td><td class="n">0.918 GB</td><td class="n">48 − 19.0 − 4.8 = 24.2 GB</td><td class="n"><b>26</b></td><td class="n">29</td></tr>
+<tr><td>L</td><td>8-bit</td><td class="n">131,072 B (128 KiB)</td><td class="n">0.459 GB</td><td class="n">24.2 GB</td><td class="n"><b>52</b></td><td class="n">59</td></tr>
+<tr><td>XL (80 / 8 / 128)</td><td>16-bit</td><td class="n">327,680 B (320 KiB)</td><td class="n">1.147 GB</td><td class="n">48 − 40.5 − 4.8 = 2.7 GB</td><td class="n"><b>2</b></td><td class="n">3</td></tr>
+<tr><td>XL</td><td>8-bit</td><td class="n">163,840 B (160 KiB)</td><td class="n">0.573 GB</td><td class="n">2.7 GB</td><td class="n"><b>4</b></td><td class="n">6</td></tr>
+</table>
+<p>XL is out: four conversations at a time is not a service. <b>96 GB card:</b> L would hold 146 chats with an 8-bit cache and XL 80, but nothing in my recommendation changes. Memory isn't what limits L; bandwidth is (below). A 96 GB card is only worth it if it also roughly doubles memory bandwidth; that is the question to ask the vendor.</p>
+
+<h3>B2 · Result day, worst hour</h3>
+<p>60,000 chats × 70% ÷ 4 evening hours = <b>10,500 chats/hour</b> (flat inside the window; the workbook has a peak factor to stress it). At 6 turns per chat that is <b>17.5 requests/s</b>, <b>56,000 prompt tokens/s</b> and <b>4,900 output tokens/s</b>. A season day is 3,850 chats/hour (6.4 req/s); a normal day 263 (0.44 req/s).</p>
+<p><b>Why 118, 74 or 36 tokens/s is the wrong capacity number.</b> Single-stream speed measures one user. Decode is limited by memory bandwidth: each step reads all the weights once whether 1 stream or 50 are decoding, so a batch of B streams shares that read and aggregate throughput rises nearly B-fold until KV-cache reads and compute catch up. <i>Continuous batching</i> adds and removes requests at every step, so a short answer doesn't wait for a long one and the batch stays full. <i>Prefix caching</i> keeps the KV of the shared system prompt and the earlier turns, so only new tokens are prefilled. That matters most here, because prefill (3,200 tokens) dwarfs decode (280).</p>
+<p><b>Can Model L meet the p95 targets on one card? No, for two independent reasons.</b></p>
+<ul>
+<li><b>Compute.</b> Prefill alone needs 56,000 × 2 × 32×10<sup>9</sup> = 3,584 TFLOPS against about 182 usable: <b>19.7 times short</b>. Model M is 8.6 times short, Model S 4.9.</li>
+<li><b>Latency, even with the card to itself.</b> One decode step of L reads 19 GB plus the KV, about 28 ms, so a 400-token p95 answer takes 11.2 s plus time to first token: <b>12.7 s against 9 s</b>. Even the average 280-token answer takes about 9.4 s. Batching only makes each stream slower.</li>
+</ul>
+<p>The assumption I'm least sure of is 50% prefill utilisation. If it were 100%, L would still be 10 times short, so the verdict doesn't depend on it. For my design I assume a hard cap of 400 output tokens and 1.5 s of the 9 s spent before the first token. Under those budgets each card's capacity is:</p>
+<table>
+<tr><th>Configuration (per card, ≤ 75% busy, p95 targets met)</th><th class="n">Batch</th><th class="n">p95 answer at batch 1</th><th class="n">Chats/hour</th></tr>
+<tr><td>L or XL, any prompt</td><td class="n">0</td><td class="n">12.7 s / 28.4 s</td><td class="n bad">fails</td></tr>
+<tr><td>M, as briefed (3,200-token prompt, 16-bit KV, every turn through the LLM)</td><td class="n">6</td><td class="n">7.2 s</td><td class="n">330–520</td></tr>
+<tr><td><b>M, redesigned</b>: 1,600-token prompt, 40% prefix-cache hits, 8-bit KV, 40% of turns answered from tables</td><td class="n">24</td><td class="n">7.0 s</td><td class="n"><b>1,770–3,010</b></td></tr>
+<tr><td>S, redesigned</td><td class="n">55</td><td class="n">5.0 s</td><td class="n">3,150–4,480</td></tr>
+<tr><td>S, result-day mode: 70% from tables, 4-turn cap, 1,200-token prompt</td><td class="n">—</td><td class="n">5.0 s</td><td class="n">8,880–11,010</td></tr>
+</table>
+<p class="small">Ranges: the low end assumes prefill and decode take turns on the GPU; the high end assumes chunked prefill fills the idle tensor cores during memory-bound decode steps. Real behaviour sits between them, which is why I set the second-GPU trigger on a measured number.</p>
+
+<h3>B3 · Hirrx overnight on the same card</h3>
+<p>Design: OCR of the 72,000 scanned PDFs runs on the 64 CPU cores (about 2 hours of wall time), not the GPU. Model S extracts a JSON profile from each 1,900-token resume, producing about 250 tokens: 1,900 ÷ 11,375 prefill tok/s + 250 ÷ 3,640 decode tok/s at batch 128 = 0.237 GPU-s per resume, so <b>15.8 GPU-hours</b>. bge-m3 embeddings: (2,40,000 × 1,900 + 3,500 × 700) tokens × 1.14 GFLOP = <b>0.79 h</b>. Cross-encoder re-rank of 200 candidates per job on a 700-token profile+JD pair: <b>0.85 h</b>. Explanations are templates: <b>0 h</b>. Total <b>17.5 GPU-hours</b>, or <b>3 nights</b> at 7 usable hours each (11 PM to 7 AM, less backups and warm-up). M (8.9 GB) and S (5.2 GB) plus the encoders fit together in 48 GB, so there is no model swap and late-night chats are still served. After the backlog, the 4,000 new resumes a week take <b>15 GPU-minutes a night</b>; the 24-hour target is easy. Schedule: run the backlog on three nights in the last week of January, before any chat traffic exists, then nightly from 00:30.</p>
+
+<h3>B4 · Recommendation and the second GPU</h3>
+<p><b>Model M, 4-bit AWQ weights, 8-bit KV cache</b>, with S resident for extraction and result-day mode. <b>What I give up:</b> 9 points of the internal score (72% against 81%). That score was measured on the consultant's pipeline, where many errors were stale or wrong-state figures that the table path and guard now remove, so I expect the real gap to be smaller. I'll know in week 6. If M fails the gate where L passes, I'll test L with S as a speculative draft model; the target there is 7 s. <b>What I gain:</b> a service that meets the latency target at all, at 1,770–3,010 chats/hour per card, against zero for L. In rupees, L would need five or more cards for the season peak, so it isn't on the table.</p>
+<p><b>Exactly when I'll ask for the second GPU:</b> if <b>measured GPU-seconds per chat</b> on April–May traffic (vLLM busy-time ÷ chats served) exceeds <b>0.70 s</b>. That is 3,600 s × 75% ÷ 3,850 chats: one card can no longer carry the June worst hour. My model says 0.90 s (expected) to 1.53 s (conservative), or 1.3–2.2 cards, so I expect to ask, with the order by 30 April and installation by 31 May. A second card does not fix result day (3.5–5.9 cards); result-day mode does.</p>
+</section>
+
+<!-- ============================== PART C -->
+<section>
+<h2>C · Retrieval and evaluation that a regulator could audit</h2>
+<h3>C1 · Document pipeline</h3>
+<ul>
+<li><b>Sources.</b> An allow-list of issuers (MCC, state DME and counselling boards, fee regulatory committees, NMC), polled nightly. Each file gets a SHA-256 hash and is never edited. Portals, ads and forum posts are stored with <code>official=false</code> so we can show why we ignore them, and are never retrieved.</li>
+<li><b>Parsing.</b> Born-digital PDFs go through a PDF text and table extractor. Scans go through OCR with Hindi and Bengali models plus table-structure detection. <b>Every fee and bond table is checked by two people</b>, with a counsellor signing off, before it is published as rows: <code>(college, state, session, quota, fee head, amount, unit, doc_id, page)</code>. Tables are rare enough to check by hand and wrong enough to hurt.</li>
+<li><b>Chunking.</b> One table row per chunk, with the document header (college, state, session, issuer, date) repeated in every row, so a figure never travels without its context. That separation is what produced Incident 1. Prose is chunked by paragraph at about 250 tokens.</li>
+<li><b>Metadata filters.</b> State, college code, quota, session, document type, issuer, issue date, status and the document it supersedes. Session and status are <b>hard filters applied before ranking</b>. A question with no year defaults to the latest published session, and the answer always says which one.</li>
+<li><b>Retiring a document.</b> A corrigendum is a new version: the old one becomes <code>superseded</code>, keeps a pointer, stays in the registry for audit, and drops out of the index within the hour. Every answer logs the index version, so any reply can be reproduced later.</li>
+<li><b>Why Incident 1 can't recur:</b> (1) the session filter removes stale notices; (2) the figure sits in the Haryana row with "Haryana" beside it; (3) the guard checks the number against the chunk <i>that sentence</i> cites, not the whole retrieved set; (4) the cited chunk's state must match the state asked about. The prototype replays the incident: the pilot answers "Rs 5 lakh" citing a Haryana document and is blocked; the prototype answers ₹10,00,000 from <code>BOND-HR-2026-27</code>.</li>
+</ul>
+<h3>C2 · Hindi and Bengali typed in Roman script (pilot recall@5: 0.52)</h3>
+<table>
+<tr><th>Approach</th><th>Expected recall@5, Bengali-Roman</th><th class="n">Added latency</th><th>Notes</th></tr>
+<tr><td>Normalise before retrieval: a lexicon (koto→how much, joma→deposit, hostal→hostel) plus suffix rules (SMC-te, hostel-er), optionally transliteration</td><td>about 0.70</td><td class="n">&lt; 5 ms CPU</td><td>Cheap and auditable; grows from the zero-result query log</td></tr>
+<tr><td>Multilingual dense embeddings (bge-m3)</td><td>about 0.75</td><td class="n">10–20 ms</td><td>Handles mixed script; weak on rare college names</td></tr>
+<tr><td>Hybrid BM25 + dense, reciprocal-rank fusion, cross-encoder re-rank of 16</td><td>about 0.85</td><td class="n">≈ 35 ms GPU</td><td>Names caught by BM25, meaning by dense</td></tr>
+<tr><td>LLM query rewrite to canonical English + entities</td><td>about 0.88</td><td class="n">300–600 ms</td><td>Too slow and costly for every turn</td></tr>
+</table>
+<p><b>Choice:</b> normalisation plus hybrid with re-ranking on every turn; LLM rewriting only when the top re-rank score is low. These recall figures are estimates to confirm in week 4. In the prototype, plain BM25 scores 0.86 recall@5 on my Bengali questions and the normalised hybrid scores 1.00, but I wrote both the questions and the lexicon, so that is optimistic.</p>
+<h3>C3 · Release gate (500-question golden set; below any line, no launch)</h3>
+<table>
+<tr><th>Metric</th><th class="n">Threshold</th><th>Metric</th><th class="n">Threshold</th></tr>
+<tr><td>Wrong fee or bond figure</td><td class="n"><b>0 of 500</b></td><td>Numeric faithfulness (every number verbatim in its cited chunk)</td><td class="n"><b>100%</b></td></tr>
+<tr><td>Citation precision</td><td class="n">≥ 0.98</td><td>Recall@5 overall / each language</td><td class="n">≥ 0.90 / ≥ 0.85</td></tr>
+<tr><td>nDCG@10</td><td class="n">≥ 0.80</td><td>Correct refusals on unanswerable questions</td><td class="n">≥ 0.95</td></tr>
+<tr><td>Over-refusal on answerable questions</td><td class="n">≤ 10%</td><td>Answer accuracy (counsellor-judged)</td><td class="n">≥ 0.90</td></tr>
+<tr><td>p95 time to first token / full answer, at 3× normal peak</td><td class="n">&lt; 2.5 s / &lt; 9 s</td><td>Same at 1.3× season peak (June gate)</td><td class="n">&lt; 2.5 s / &lt; 9 s</td></tr>
+</table>
+<p><b>Building the golden set in three weeks with two counsellors.</b> Week 1: I pull about 2,000 real questions from call and WhatsApp logs (anonymised) plus the pilot's 300, and sample 500 stratified by intent × state × language (62/21/14/3%), with 15% deliberately unanswerable. Week 2: I draft each answer with its source row; each counsellor checks 250 and then a 50-item overlap. Disagreements are settled together, with Cohen's κ ≥ 0.8 required on the overlap. Week 3: freeze it, with 100 items held out and never used for tuning.</p>
+<p><b>Stopping unsupported numbers.</b> The model writes placeholders such as <code>{FEE-GVIMS-2026-27#r2}</code> and the renderer fills them from the row, so the model never types a digit. Then, sentence by sentence, every number is normalised (lakh, crore, Indian commas, session years) and must equal a value in the chunk that sentence cites. Otherwise the sentence is dropped, and if nothing remains the answer is a refusal. This is built and unit-tested in the prototype.</p>
+<h3>C4 · "Give the closest answer": I'd argue against it</h3>
+<p>A closest answer on a fee is a wrong number with a citation beside it, and families act on numbers. In Incident 1 the "close" figure understated a bond by ₹5 lakh and nearly sent a parent to a broker. A wrong tuition fee carried over 4.5 years misstates the course by several lakh, and after Round 2 a forfeited security deposit runs from ₹50,000 to ₹2 lakh. For NEET.info, one screenshot of a confident wrong fee damages the only thing we sell, a neutral and accurate answer. Even a 0.1% error rate on 30 lakh chats a year is about 3,000 wrong answers. What families hate isn't the refusal; it's being left with nothing. So the assistant should say what it does know (the notice, the last verified figure clearly labelled with its year) and book a counsellor call-back the same evening. That costs about ₹150 of counsellor time per call, against lakhs for the family when it gets it wrong.</p>
+</section>
+
+<!-- ============================== PART D -->
+<section>
+<h2>D · Hirrx Match: ranking, fairness and the law</h2>
+<h3>D1 · Architecture: rules where the law decides, learning where it's fuzzy</h3>
+<ol>
+<li><b>Structured extraction (learned):</b> Model S fills a fixed JSON schema of degrees, PG subject, NMC registration number, roles with domain and dates, procedures and publications. The schema has no field for gender, age, marital status or the reason for a break.</li>
+<li><b>Eligibility (rules):</b> PG subject, valid registration, and NMC faculty norms such as teaching years and publications for each designation. These are legal requirements, so they must be exact, versioned and explainable, and they are reviewed with counsel rather than learned.</li>
+<li><b>Candidate retrieval (learned):</b> bge-m3 embeddings of the profile against the job. College names are masked before embedding so prestige can't leak in.</li>
+<li><b>Re-rank (learned):</b> a cross-encoder on profile + job summary. It is fine-tuned later on recruiter decisions, with the fairness check as a release condition.</li>
+<li><b>Score and explanation (rules):</b> a visible weighted sum of relevant experience (the <i>sum of role durations</i>, so gaps count for nothing either way), skills coverage, similarity and, for faculty posts, an academic component. The two-line explanation is generated only from those parts. No LLM writes free text about a person.</li>
+</ol>
+<h3>D2 · The two gaps</h3>
+<p><b>Women 27% of the top 10 against 41% of the pool:</b> a selection-rate ratio of 0.66. Likely causes are features that proxy for gender: career continuity, years since graduation, a free-text judgement that read maternity leave as a "gap", and similarity to past hires. <b>Top colleges 58% against 19%:</b> 3 times over-represented. Prestige leaks through college names in the embedded text and through historical recruiter labels. "Reflects quality" is a hypothesis nobody has tested, and with recruiters disagreeing on 23% of items, precision@10 of 0.64 is itself noisy.</p>
+<p><b>Measurement:</b> per job and in aggregate, among <i>eligible</i> candidates: the selection-rate ratio at top-10 and the exposure ratio (each position weighted 1/log₂(1+rank)). <b>Threshold 0.80 for both.</b> That is the four-fifths rule, which is US guidance, not Indian law; I use it as a screening line. Below 0.80, a permutation test decides between REVIEW (p &lt; 0.10, unlikely to be chance) and INSUFFICIENT DATA. On my 30 synthetic resumes the ratio is 0.68 with p = 0.13, and the report says exactly that instead of "fixing" noise.</p>
+<p><b>Two fixes.</b> (1) Remove the proxies: experience as the sum of role durations, no continuity or graduation-year features, college names masked, extraction that ignores break reasons. (2) Fairness-aware re-ranking at the top-k cut: among eligible candidates whose scores are within ε of each other, interleave to keep exposure ≥ 0.80, so qualification is never traded away. <b>Without asking anyone their gender:</b> the ranker never sees it. The audit estimates group shares in aggregate in an isolated job (a first-name probability table, or a voluntary self-ID survey with its own consent). Results are stored only as per-job totals and never joined back to a person. Whether even that inference needs its own legal basis is a question for counsel. The prototype tests that inserting, removing or relabelling a maternity break leaves the doctor's score unchanged to the sixth decimal.</p>
+<h3>D3 · Incident 2 under the DPDP Act, 2023</h3>
+<p>For doctor data it collects, Hirrx is a Data Fiduciary. It must be able to:</p>
+<ul>
+<li><b>Notice:</b> what data, for what purpose, how to exercise rights and how to complain to the Board (s.5).</li>
+<li><b>Consent:</b> free, specific, informed, by clear affirmative action, and as easy to withdraw as to give (s.6).</li>
+<li><b>Access:</b> a summary of the data and the processing, and whom it was shared with (s.11).</li>
+<li><b>Correction, completion, updating and erasure</b> (s.12).</li>
+<li><b>Grievance redressal</b> within the prescribed time (s.13), and nomination (s.14).</li>
+<li><b>Erasure when the purpose is served or consent is withdrawn</b>, unless a law requires retention, with the same instruction passed to processors (s.8(7)).</li>
+</ul>
+<p>What that means for each layer:</p>
+<ul>
+<li><b>Embeddings, scores and explanations</b> are derived personal data, so I treat them as hers.</li>
+<li><b>Vector index:</b> delete by her subject ID, compact or rebuild the segment so the vector can't be recovered (an HNSW delete only tombstones it), then verify: an ID lookup and an exact nearest-neighbour search for her stored vector both return nothing.</li>
+<li><b>Caches:</b> purge her scores and explanations.</li>
+<li><b>Logs:</b> logs carry a pseudonymous ID, never resume text, and her entries are purged.</li>
+<li><b>Backups:</b> encrypted with per-subject keys, and destroying her key makes every backup copy unreadable (crypto-shredding). An erasure ledger is replayed on any restore.</li>
+<li><b>Recipients:</b> hospitals that received her profile are told.</li>
+<li><b>Model weights:</b> we never fine-tune on resumes, so no weights hold her data.</li>
+</ul>
+<p>The prototype's erasure clears the store, vectors and both caches, verifies they're empty, and issues a receipt holding only a salted hash.</p>
+<p><b>To check with counsel:</b> which obligations are in force on the date of her request (my understanding is that the DPDP Rules notified in November 2025 phase most duties in over about 18 months), the exact response timelines, whether a short "beyond use" period for backups is acceptable, whether we may keep a minimal record to defend a dispute, and whether the hospital HR team is a separate fiduciary. I also owe the HR head a plain answer: the explanation was wrong, maternity leave is not an employment gap, and the system can no longer say so.</p>
+</section>
+
+<!-- ============================== PART E -->
+<section>
+<h2>E · Prototype (repository, one command: <code>python run_demo.py</code>)</h2>
+<p>Pure Python standard library, so there is no pip install, no download and no network; the UI is <code>python run_demo.py --serve</code>. The corpus is 33 synthetic documents: 13 fee notices for 6 colleges across 2025-26 and 2026-27 including one corrigendum, 5 bond rules, 3 seat matrices, 2 circulars and 10 noise or unofficial items, among them the stale portal comparison sheet that recreates Incident 1. Retrieval is BM25 plus a dense character n-gram embedder, fused by reciprocal rank with a metadata re-ranker and hard session and status filters. There are 35 unit tests, 14 of them for the numeric guard.</p>
+<table>
+<tr><th>40 questions (17 Hindi/Bengali in Roman script, 8 unanswerable)</th><th class="n">recall@5</th><th class="n">MRR</th><th class="n">Citation precision</th><th class="n">Numeric faithfulness</th><th class="n">Refusal accuracy</th><th class="n">Answer accuracy</th></tr>
+<tr><td>Pilot-style pipeline (BM25 only, no filters, no guard)</td><td class="n">0.969</td><td class="n">0.733</td><td class="n">0.450</td><td class="n">0.900</td><td class="n">0.800</td><td class="n">0.406</td></tr>
+<tr><td><b>Prototype</b></td><td class="n">1.000</td><td class="n">1.000</td><td class="n">1.000</td><td class="n">1.000</td><td class="n">0.975</td><td class="n">0.969</td></tr>
+</table>
+<p><b>The failure I didn't fix (Q32, "GVIMS mein MBBS ka total kharcha kitna hoga?").</b> The true answer needs arithmetic: tuition × 4.5 + hostel × 4.5 + deposit. No source states that total, so any computed figure fails the guard, by design. Making an exception would weaken the one rule that stops Incident 1. The proper fix is a calculator tool whose output cites its inputs and shows its working, switched on after counsellors approve the wording. <b>Hirrx:</b> 30 resumes and 5 jobs, with a ranked list and two-line explanations, a fairness report by synthetic group and by top-college flag, the maternity-gap invariance check, and DPDP erasure with a receipt. <b>Stubbed:</b> no LLM (fee answers are template plus copied row, which is the production fast path anyway; open questions are extractive), the hashing embedder stands in for bge-m3, resumes arrive pre-parsed, and the eligibility rules are synthetic.</p>
+</section>
+
+<!-- ============================== PART F -->
+<section>
+<h2>F · Build or buy, in rupees</h2>
+<h3>F1 · Three-year cost of ownership (36 months from December 2026)</h3>
+<table>
+<tr><th></th><th class="n">On-prem, 1 GPU</th><th class="n">On-prem, 2 GPUs</th><th class="n">Cloud, brief's tokens</th><th class="n">Cloud, redesigned prompts</th></tr>
+<tr><td>Hardware (workstation ₹14.8 L sunk; UPS and AC ₹2.1 L; GPU ₹8.9 L)</td><td class="n">16.90 L</td><td class="n">25.80 L</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td>UPS and AC upkeep (₹6,500 × 36)</td><td class="n">2.34 L</td><td class="n">2.34 L</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td>Power and cooling: 3,048 load h/yr at 1.2 kW, rest at 0.35 kW, PUE 1.4, ₹9.80/kWh</td><td class="n">2.33 L</td><td class="n">2.78 L</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td>Replacement risk (10% chance a card fails in 3 years × ₹8.9 L)</td><td class="n">0.89 L</td><td class="n">1.78 L</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td>Tokens: 30.9 lakh chats/yr + resumes, at ₹42 / ₹170 per million</td><td class="n">—</td><td class="n">—</td><td class="n">102.17 L</td><td class="n">39.32 L</td></tr>
+<tr><td>People: me ₹1.0 L/month (placeholder) + junior ₹55,000 from April 2027; cloud needs half the junior</td><td class="n">53.60 L</td><td class="n">53.60 L</td><td class="n">44.80 L</td><td class="n">44.80 L</td></tr>
+<tr><td><b>Total</b></td><td class="n"><b>76.06 L</b></td><td class="n"><b>86.30 L</b></td><td class="n"><b>146.97 L</b></td><td class="n"><b>84.12 L</b></td></tr>
+<tr><td>₹ per 1,000 chats (fully loaded; people split 70/30 chat/Hirrx)</td><td class="n">640</td><td class="n">747</td><td class="n">1,092 tokens only</td><td class="n">413 tokens only</td></tr>
+<tr><td>₹ per resume ranked</td><td class="n">1.94</td><td class="n">1.98</td><td class="n">0.12 tokens only</td><td class="n">0.12 tokens only</td></tr>
+</table>
+<p><b>Break-even</b> against cloud tokens on the redesigned prompts: <b>1,693 chats/day</b> treating the workstation as sunk (the right view for a decision now), or 4,963 if it is counted. The forecast averages 8,456 a day, so on-premises wins on cost and is the only option for personal data anyway. Note that the cloud plan on redesigned prompts lands within 11% of the two-GPU plan, because the cloud needs fewer people. The prompt redesign is worth more rupees than the hardware choice.</p>
+<h3>F2 · Renting night hours to outside clients</h3>
+<p>Spare time on my schedule is a 00:30 to 05:30 block on the 362 nights without backlog work: <b>1,810 hours a year</b>. A sensible price is <b>about ₹85 per GPU-hour</b>, which is my assumption below marketplace rates for comparable 48 GB cards (to check before quoting). At 40% occupancy that brings in <b>₹61,540 a year</b>; marginal power is ₹11.70/h. <b>My advice is no.</b> ₹60,000 a year doesn't pay for the risk of running outside code on the machine that holds students' and doctors' data. If you still want it, my conditions are:</p>
+<ul>
+<li>a separate boot volume and OS image, with our encrypted volumes unmounted and their keys out of memory during the rental window;</li>
+<li>a VM with GPU passthrough on a separate VLAN, outbound traffic only, and no route to our network;</li>
+<li>the GPU memory wiped and the host rebooted before 06:00;</li>
+<li>signed contracts that bar the client's own personal data on our machine;</li>
+<li>logs we keep, and a kill switch that our own nightly jobs override.</li>
+</ul>
+<p>A cleaner version is a second, cheaper box bought for WeAI Labs.</p>
+<h3>F3 · Fourteen weeks, 1 December 2026 to 15 March 2027</h3>
+<table class="small">
+<tr><th>Wk</th><th>Dates</th><th>Milestone</th><th>Wk</th><th>Dates</th><th>Milestone</th></tr>
+<tr><td>1</td><td>1–7 Dec</td><td>Power, UPS, AC; vLLM up; measure S, M and L on our card; <b>remove 2025-26 fee PDFs</b></td><td>8</td><td>19–25 Jan</td><td>Hirrx scoring, explanations, fairness report; 10k-resume dry run</td></tr>
+<tr><td>2</td><td>8–14 Dec</td><td>Source allow-list, parser, row tables; DPDP notice and the Incident 2 erasure with counsel</td><td>9</td><td>26 Jan–1 Feb</td><td><b>Backlog run (3 nights)</b>; recruiters review 50 jobs</td></tr>
+<tr><td>3</td><td>15–21 Dec</td><td>Hybrid retrieval and re-ranker, hard filters; golden set week 1</td><td>10</td><td>2–8 Feb</td><td>Counsellor beta (5 people), logging, metrics, erasure tooling</td></tr>
+<tr><td>4</td><td>22–28 Dec</td><td>Roman Hindi/Bengali normalisation, measured; golden set week 2</td><td>11</td><td>9–15 Feb</td><td>Load test at 3× normal and 1.3× season peak; result-day mode</td></tr>
+<tr><td>5</td><td>29 Dec–4 Jan</td><td>Table answer path, placeholders, numeric guard; L + speculative decoding trial</td><td>12</td><td>16–22 Feb</td><td>Security review; red-team (prompt injection, broker questions)</td></tr>
+<tr><td>6</td><td>5–11 Jan</td><td><b>Golden set frozen; first full evaluation; M or L decided</b></td><td>13</td><td>23 Feb–1 Mar</td><td>Soft launch to 10% of families, counsellor in the loop</td></tr>
+<tr><td>7</td><td>12–18 Jan</td><td>Hirrx schema, eligibility rules reviewed against NMC norms, CPU OCR</td><td>14</td><td>2–8 Mar</td><td>Fix-it week; <b>go/no-go 10 Mar</b>; launch 15 Mar</td></tr>
+</table>
+<p><b>Biggest risks.</b> (1) A fee table parsed wrongly from a scan: mitigated by two-person sign-off on every fee table and the guard. (2) Season capacity: April measurement, the 30 April GPU decision, and result-day mode. (3) Counsellor time for the golden set slipping: booked now, and launch moves rather than the gate. <b>Go/no-go on 10 March:</b> every C3 threshold met on the frozen golden set, zero wrong fee or bond figures, the load test passed at 3× normal peak, and erasure tested end to end. A separate June gate covers 1.3× season peak.</p>
+</section>
+
+<!-- ============================== PART G2 -->
+<section>
+<h2>G2 · The one thing I think is wrong</h2>
+<p><b>"Data problem, not AI problem."</b> Eleven of the 14 wrong fees came from a stale PDF, but the system let a 2025-26 notice answer a 2026-27 question, let a sentence cite one document while carrying another document's number, and let the model fill gaps. ("The model will fill gaps" is the consultant's own comment on recall.) Those are design decisions, and calling them a data problem means the next stale PDF does the same thing. I'd tell the founder in five minutes with the prototype open: the Incident 1 replay showing the pilot's "Rs 5 lakh" citing the Haryana notice, the guard blocking it, and the correct ₹10,00,000 from the right row. Then one sentence: data will always be messy, so the system has to refuse to be wrong about it, and that part is my job.</p>
+<p class="foot">All figures recalculate from one Inputs sheet: <code>calculations.xlsx</code> (81 named results, cross-checked against <code>capacity/model.py</code> by <code>analysis/check_workbook.py</code>). Change VRAM, traffic or price there, or run <code>python -m capacity.model --vram 96 --result-day 90000</code>.</p>
+</section>
+</body>
+</html>
